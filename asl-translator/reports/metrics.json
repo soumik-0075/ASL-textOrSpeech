@@ -1,0 +1,45 @@
+{
+  "folds": [
+    {
+      "fold": 1,
+      "svm_accuracy": 99.98,
+      "rf_accuracy": 99.98,
+      "ensemble_accuracy": 99.98,
+      "time_seconds": 20.83
+    },
+    {
+      "fold": 2,
+      "svm_accuracy": 99.98,
+      "rf_accuracy": 99.98,
+      "ensemble_accuracy": 99.98,
+      "time_seconds": 21.15
+    },
+    {
+      "fold": 3,
+      "svm_accuracy": 99.9,
+      "rf_accuracy": 99.95,
+      "ensemble_accuracy": 99.97,
+      "time_seconds": 20.42
+    },
+    {
+      "fold": 4,
+      "svm_accuracy": 99.96,
+      "rf_accuracy": 99.98,
+      "ensemble_accuracy": 99.98,
+      "time_seconds": 20.89
+    },
+    {
+      "fold": 5,
+      "svm_accuracy": 99.87,
+      "rf_accuracy": 99.95,
+      "ensemble_accuracy": 99.98,
+      "time_seconds": 20.69
+    }
+  ],
+  "mean_svm_accuracy": 99.94,
+  "mean_rf_accuracy": 99.97,
+  "mean_ensemble_accuracy": 99.98,
+  "total_training_time": 104.0,
+  "num_classes": 36,
+  "feature_vector_size": 126
+}

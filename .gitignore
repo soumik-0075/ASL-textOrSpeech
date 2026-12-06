@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Data & Models (TOO BIG for standard Git)
+data/
+asl-translator/python/data/
+*.csv
+*.png
+*.jpg
+*.jpeg
+models/
+asl-translator/python/models/
+ASL-HG*/
+
+# Java
+target/
+*.class
+.mtj.tmp/
+*.jar
+*.war
+*.ear
+
+# System
+.DS_Store
+*/.DS_Store
+Thumbs.db

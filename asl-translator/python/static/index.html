@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time ASL to Speech Translator — MIT-WPU ML Lab Project">
+    <title>ASL → Speech | Live Translator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ── Top Bar ─────────────────────────────────────── -->
+    <header id="topbar">
+        <div class="topbar-left">
+            <span class="logo">🤟</span>
+            <h1>ASL → Speech</h1>
+            <span class="badge" id="status-badge">CONNECTING</span>
+        </div>
+        <div class="topbar-right">
+            <div class="metric-chip">
+                <span class="metric-label">FPS</span>
+                <span class="metric-value" id="fps-display">0</span>
+            </div>
+            <div class="metric-chip">
+                <span class="metric-label">Latency</span>
+                <span class="metric-value" id="latency-display">0ms</span>
+            </div>
+            <div class="metric-chip">
+                <span class="metric-label">Confidence</span>
+                <span class="metric-value" id="confidence-display">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── Main Grid ───────────────────────────────────── -->
+    <main id="dashboard">
+        <!-- LEFT: Video Feed + Skeleton Overlay -->
+        <section class="panel panel-video">
+            <div class="panel-header">
+                <h2>📹 Live Feed</h2>
+                <div class="controls">
+                    <button id="btn-start" class="btn btn-primary" onclick="startCamera()">Start Camera</button>
+                    <button id="btn-stop" class="btn btn-danger" onclick="stopCamera()" disabled>Stop</button>
+                </div>
+            </div>
+            <div class="video-container" id="video-container">
+                <video id="video" autoplay playsinline muted></video>
+                <canvas id="skeleton-canvas"></canvas>
+                <div class="video-overlay" id="video-overlay">
+                    <span>Click "Start Camera" to begin</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Prediction + Text + Controls -->
+        <section class="panel panel-output">
+            <!-- Current Letter -->
+            <div class="letter-display">
+                <div class="letter-label">Detected Letter</div>
+                <div class="letter-big" id="current-letter">—</div>
+                <div class="letter-raw" id="raw-info">Raw: — | Debounced: —</div>
+            </div>
+
+            <!-- Composed Text -->
+            <div class="text-box">
+                <div class="panel-header">
+                    <h2>📝 Composed Text</h2>
+                    <div class="controls">
+                        <button class="btn btn-small" onclick="speakText()">🔊 Speak</button>
+                        <button class="btn btn-small" onclick="clearText()">🗑️ Clear</button>
+                    </div>
+                </div>
+                <div class="text-output" id="text-output">
+                    <span class="cursor">|</span>
+                </div>
+            </div>
+
+            <!-- System Log -->
+            <div class="log-box">
+                <h2>⚙️ System Log</h2>
+                <div class="log-output" id="log-output"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ── Footer ──────────────────────────────────────── -->
+    <footer>
+        <span>MIT-WPU • SEM6 ML Lab Project • Wrist-Centric Normalization + SVM/RF Ensemble + HMM Viterbi</span>
+    </footer>
+
+    <!-- ── Scripts ─────────────────────────────────────── -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

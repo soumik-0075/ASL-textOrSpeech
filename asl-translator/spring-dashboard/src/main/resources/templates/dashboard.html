@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASL Model Dashboard — Spring Boot</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e17;
+            --bg2: #111827;
+            --panel: #1a2035;
+            --border: #2a3650;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --blue: #38bdf8;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --red: #f87171;
+            --purple: #a78bfa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .card-value.blue {
+            color: var(--blue);
+        }
+
+        .card-value.green {
+            color: var(--green);
+        }
+
+        .card-value.amber {
+            color: var(--amber);
+        }
+
+        .card-value.purple {
+            color: var(--purple);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            background: var(--panel);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th,
+        td {
+            padding: 12px 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg2);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        td {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 32px 0 16px;
+            color: var(--text);
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 48px;
+            color: var(--muted);
+            background: var(--panel);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .no-data p {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .no-data code {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--amber);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .badge-green {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--green);
+        }
+
+        .badge-blue {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 32px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🤟 ASL Model Dashboard</h1>
+    <p class="subtitle">Stratified K-Fold Validation Results — SVM + Random Forest Ensemble</p>
+
+    <!-- ── Metrics Available ──────────────────────────── -->
+    <div th:if="${hasMetrics}">
+
+        <!-- Summary Cards -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-label">Mean SVM Accuracy</div>
+                <div class="card-value blue" th:text="${metrics['mean_svm_accuracy'] + '%'}">—</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Mean RF Accuracy</div>
+                <div class="card-value purple" th:text="${metrics['mean_rf_accuracy'] + '%'}">—</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Mean Ensemble Accuracy</div>
+                <div class="card-value green" th:text="${metrics['mean_ensemble_accuracy'] + '%'}">—</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Training Time</div>
+                <div class="card-value amber" th:text="${metrics['total_training_time'] + 's'}">—</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Classes</div>
+                <div class="card-value blue" th:text="${metrics['num_classes']}">—</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Feature Vector</div>
+                <div class="card-value purple" th:text="${metrics['feature_vector_size']}">—</div>
+            </div>
+        </div>
+
+        <!-- Fold-Wise Table -->
+        <h2 class="section-title">📊 Fold-Wise Results</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fold</th>
+                    <th>SVM Accuracy</th>
+                    <th>RF Accuracy</th>
+                    <th>Ensemble Accuracy</th>
+                    <th>Time (s)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="fold : ${metrics['folds']}">
+                    <td th:text="${fold['fold']}"></td>
+                    <td th:text="${fold['svm_accuracy'] + '%'}"></td>
+                    <td th:text="${fold['rf_accuracy'] + '%'}"></td>
+                    <td><span class="badge badge-green" th:text="${fold['ensemble_accuracy'] + '%'}"></span></td>
+                    <td th:text="${fold['time_seconds']}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Architecture Info -->
+        <h2 class="section-title">🧠 Architecture</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-label">Normalization</div>
+                <div style="color: var(--text); font-size: 13px;">Wrist-Centric (P₀ subtraction + max-dist scaling)
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">Smoothing</div>
+                <div style="color: var(--text); font-size: 13px;">HMM Viterbi (window=5, self-transition=0.85)</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Debounce</div>
+                <div style="color: var(--text); font-size: 13px;">Mode filter (last 10 frames)</div>
+            </div>
+            <div class="card">
+                <div class="card-label">J/Z Handling</div>
+                <div style="color: var(--amber); font-size: 13px;">Static pose only (motion letters)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── No Metrics ─────────────────────────────────── -->
+    <div th:unless="${hasMetrics}" class="no-data">
+        <p>No training metrics found.</p>
+        <p>Run <code>python trainer.py</code> to generate K-Fold results.</p>
+    </div>
+
+    <footer>
+        MIT-WPU • SEM6 ML Lab Project • Spring Boot Dashboard v1.0.0
+    </footer>
+</body>
+
+</html>
